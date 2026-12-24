@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="kombai-design-canvas" content="true">
+  
+  
+  
+  
+  
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+  @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap');
+  @import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.48.0/dist/tabler-icons.min.css');
+
+  :root{
+    --page:#FFFFFF;
+    --surface:#FAFAFA;
+    --raised:#F4F4F5;
+    --line:#E4E4E7;
+    --line-strong:#D4D4D8;
+    --ink:#09090B;
+    --muted:#52525B;
+    --dim:#71717A;
+    --eth:#4F63D2;
+    --sol:#7A3FE4;
+  }
+  html,body{margin:0;padding:0;background:var(--page);}
+  body{-webkit-font-smoothing:antialiased;}
+  .cr{
+    font-family:'Geist',system-ui,-apple-system,sans-serif;
+    background:var(--page);color:var(--ink);
+    width:100%;font-size:14px;
+    display:flex;flex-direction:column;
+  }
+  .cr *{box-sizing:border-box;}
+  .mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums;}
+
+  /* nav */
+  .nav{height:64px;padding:0 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:var(--page);}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand .mark{width:24px;height:24px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:14px;}
+  .brand .word{font-size:15px;font-weight:600;letter-spacing:-0.02em;}
+  .brand .div{width:1px;height:14px;background:var(--line-strong);margin:0 2px;}
+  .brand .sub{font-size:11.5px;color:var(--dim);}
+  .nav-right{display:flex;align-items:center;gap:10px;}
+
+  .themectl{display:flex;align-items:center;height:32px;padding:2px;border:1px solid var(--line);background:var(--surface);}
+  .themectl .tb{width:28px;height:26px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink);border:none;background:transparent;padding:0;cursor:pointer;transition:background .15s ease;}
+  .themectl .tb i{opacity:.22;transition:opacity .15s ease;}
+  .themectl .tb:hover{background:var(--raised);}
+  .themectl .tb:hover i{opacity:.5;}
+  .themectl .tb.on{background:var(--page);color:var(--ink);box-shadow:0 0 0 1px var(--line-strong);}
+  .themectl .tb.on i{opacity:1;}
+
+  .btn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;font-size:12.5px;font-weight:500;font-family:inherit;border-radius:2px;cursor:pointer;border:1px solid var(--line-strong);background:var(--page);color:var(--ink);transition:border-color .15s ease,background .15s ease;}
+  .btn:hover{border-color:var(--ink);}
+  .btn i{font-size:14px;line-height:1;}
+
+  /* shell */
+  .shell{max-width:1392px;width:100%;margin:0 auto;padding:20px 24px 0;flex:1 0 auto;display:flex;flex-direction:column;}
+
+  .viewhead{height:44px;display:flex;align-items:center;justify-content:space-between;}
+  .viewhead .l{display:flex;align-items:baseline;gap:10px;}
+  .viewhead h1{margin:0;font-size:19px;font-weight:500;letter-spacing:-0.025em;}
+  .viewhead .st{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;color:var(--dim);}
+  .viewhead .r{display:flex;align-items:center;gap:10px;}
+
+  /* metric register */
+  .register{display:grid;grid-template-columns:repeat(4,1fr);height:96px;border:1px solid var(--line-strong);background:var(--page);margin-top:16px;}
+  .mcell{padding:12px 16px;border-right:1px solid var(--line);display:grid;grid-template-rows:14px 30px 14px;row-gap:6px;align-content:center;min-width:0;}
+  .mcell:last-child{border-right:none;}
+  .mcell .lab{display:flex;align-items:center;gap:7px;font-size:11.5px;line-height:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dot{width:6px;height:6px;border-radius:50%;flex:0 0 6px;}
+  .dot-eth{background:var(--eth);}
+  .dot-sol{background:var(--sol);}
+  .mcell .val{display:flex;align-items:baseline;gap:6px;line-height:1;min-width:0;}
+  .mcell .val b{font-family:'Geist Mono',ui-monospace,monospace;font-size:26px;font-weight:500;letter-spacing:-0.025em;line-height:1;font-variant-numeric:tabular-nums;}
+  .mcell .val span{font-family:'Geist Mono',ui-monospace,monospace;font-size:11.5px;line-height:1;color:var(--dim);}
+  .mcell .dlt{display:flex;align-items:center;gap:5px;font-size:10.5px;line-height:14px;color:var(--dim);white-space:nowrap;overflow:hidden;}
+  .mcell .dlt i{font-size:12px;line-height:1;color:var(--muted);}
+  .mcell .dlt b{font-family:'Geist Mono',ui-monospace,monospace;font-weight:400;font-size:11.5px;color:var(--muted);}
+
+  /* workbench */
+  .bench{display:grid;grid-template-columns:928px 444px;gap:20px;margin:20px 0;height:552px;}
+
+  .feed{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line-strong);background:var(--page);}
+  .feed-bar{height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);background:var(--page);}
+  .tabs{display:flex;height:32px;padding:2px;border:1px solid var(--line);background:var(--surface);}
+  .tabs button{height:26px;padding:0 12px;border:none;background:transparent;font-family:inherit;font-size:12.5px;font-weight:500;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:7px;border-radius:1px;}
+  .tabs button i{font-size:14px;line-height:1;}
+  .tabs button.on{background:var(--page);color:var(--ink);box-shadow:0 0 0 1px var(--line-strong);}
+  .feed-bar .ttl{font-size:12px;color:var(--dim);}
+
+  .thead{height:36px;flex:0 0 36px;display:grid;grid-template-columns:160px minmax(0,1fr) 84px 92px;align-items:center;padding:0 16px;border-bottom:1px solid var(--line);background:var(--surface);font-size:11.5px;color:var(--dim);}
+  .thead .r{text-align:right;}
+
+  .row{height:36px;flex:0 0 36px;display:grid;grid-template-columns:160px minmax(0,1fr) 84px 92px;align-items:center;padding:0 16px;border-bottom:1px solid var(--line);font-size:12.5px;cursor:pointer;transition:background .15s ease;}
+  .row:hover{background:var(--surface);}
+  .row .num{font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;}
+  .row .hash{color:var(--muted);font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .row .tx{text-align:right;font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;}
+  .row .age{text-align:right;font-family:'Geist Mono',ui-monospace,monospace;color:var(--dim);font-variant-numeric:tabular-nums;}
+  .row.sel{background:rgba(79,99,210,0.075);box-shadow:inset 0 0 0 1px var(--ink);}
+  .row.sel .hash{color:var(--ink);}
+  .row.new .num{font-weight:500;}
+  .flag{font-size:9.5px;letter-spacing:0.02em;color:var(--eth);border:1px solid rgba(79,99,210,0.4);padding:1px 3px;margin-left:8px;vertical-align:middle;line-height:1.3;display:inline-block;}
+
+  .feed-foot{margin-top:auto;height:36px;flex:0 0 36px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-top:1px solid var(--line);background:var(--surface);font-family:'Geist Mono',ui-monospace,monospace;font-size:10.5px;color:var(--dim);}
+
+  /* inspector */
+  .insp{border:1px solid var(--line-strong);background:var(--surface);padding:16px;display:flex;flex-direction:column;min-width:0;}
+  .ident{height:40px;flex:0 0 40px;display:flex;align-items:flex-start;justify-content:space-between;}
+  .ident .l{display:flex;align-items:center;gap:9px;}
+  .ident .chip{width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:rgba(79,99,210,0.13);color:var(--eth);font-size:17px;border-radius:2px;}
+  .ident .nm{font-size:13.5px;font-weight:500;letter-spacing:-0.01em;}
+  .ident .nm small{display:block;font-size:10.5px;font-weight:400;color:var(--dim);margin-top:2px;}
+  .ident .lab{font-size:11px;color:var(--dim);line-height:28px;}
+
+  .hero-id{font-family:'Geist Mono',ui-monospace,monospace;font-size:36px;font-weight:500;letter-spacing:-0.03em;line-height:1;margin:0;}
+  .hero-cap{font-size:11px;color:var(--dim);margin-top:7px;line-height:1;}
+
+  .hashwrap{margin-top:10px;padding-top:12px;border-top:1px solid var(--line);flex:0 0 auto;}
+  .hashwrap .full{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;line-height:1.6;color:var(--muted);word-break:break-all;}
+  .copybtn{margin-top:9px;height:26px;padding:0 8px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:var(--page);font-family:inherit;font-size:11px;color:var(--muted);cursor:pointer;border-radius:2px;transition:border-color .15s ease,color .15s ease,background .15s ease;}
+  .copybtn:hover{border-color:var(--ink);color:var(--ink);}
+  .copybtn i{font-size:12px;}
+
+  .fields{margin-top:0;flex:1 1 auto;display:flex;flex-direction:column;}
+  .frow{min-height:44px;flex:1 1 0;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);font-size:12.5px;}
+  .frow .k{color:var(--muted);}
+  .frow .v{font-family:'Geist Mono',ui-monospace,monospace;font-size:12.5px;font-variant-numeric:tabular-nums;}
+  .frow .v.dimv{color:var(--dim);}
+
+  .insp-foot{margin-top:0;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-family:'Geist Mono',ui-monospace,monospace;font-size:10.5px;color:var(--dim);}
+  .insp-foot .r{display:flex;justify-content:space-between;gap:10px;}
+
+  /* page footer */
+  .pfoot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:12px 0 18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);}
+  .pfoot .links{display:flex;gap:18px;}
+  .pfoot .links a{color:inherit;text-decoration:none;}
+  .pfoot .links a:hover{color:var(--ink);}
+  .pfoot .c{font-family:'Geist Mono',ui-monospace,monospace;font-size:10.5px;}
+</style>
+<div class="cr" data-kid="1" data-name="block explorer app container">
+<header class="nav" data-kid="1-1" data-name="top application navigation bar">
+<div class="brand" data-kid="1-1-1" data-name="brand logo and wordmark group">
+<div class="mark" data-kid="1-1-1-1" data-name="brand mark badge with link icon"><i class="ti ti-link" data-kid="1-1-1-1-1" data-name="link chain icon"></i></div>
+<span class="word" data-kid="1-1-1-2" data-name="brand wordmark text">ChainReceipts</span>
+<span class="div" data-kid="1-1-1-3" data-name="brand separator divider"></span>
+<span class="sub" data-kid="1-1-1-4" data-name="brand sublabel text">Explorer</span>
+</div>
+<div class="nav-right" data-kid="1-1-2" data-name="navigation right controls group">
+<div class="themectl" data-kid="1-1-2-1" data-name="light dark theme toggle control">
+<button aria-label="Light theme" class="tb on" data-kid="1-1-2-1-1" data-name="light theme toggle button"><i class="ti ti-sun" data-kid="1-1-2-1-1-1" data-name="sun icon"></i></button>
+<button aria-label="Dark theme" class="tb" data-kid="1-1-2-1-2" data-name="dark theme toggle button"><i class="ti ti-moon" data-kid="1-1-2-1-2-1" data-name="moon icon"></i></button>
+</div>
+<button class="btn" data-kid="1-1-2-2" data-name="open explorer button"><i class="ti ti-arrow-up-right" data-kid="1-1-2-2-1" data-name="external link arrow icon"></i>Open explorer</button>
+</div>
+</header>
+<main class="shell" data-kid="1-2" data-name="main app shell">
+<div class="viewhead" data-kid="1-2-1" data-name="view header bar">
+<div class="l" data-kid="1-2-1-1" data-name="view header left group">
+<h1 data-kid="1-2-1-1-1" data-name="view page title">Explorer</h1>
+<span class="st" data-kid="1-2-1-1-2" data-name="observed time status text">Observed 06:52:24 UTC</span>
+</div>
+<div class="r" data-kid="1-2-1-2" data-name="view header right group">
+<button class="btn" data-kid="1-2-1-2-1" data-name="pause updates button"><i class="ti ti-player-pause" data-kid="1-2-1-2-1-1" data-name="pause icon"></i>Pause updates</button>
+</div>
+</div>
+<section class="register" data-kid="1-2-2" data-name="metrics register section">
+<div class="mcell" data-kid="1-2-2-1" data-name="Ethereum USD price metric cell">
+<div class="lab" data-kid="1-2-2-1-1" data-name="Ethereum USD price metric label"><span class="dot dot-eth" data-kid="1-2-2-1-1-1" data-name="Ethereum status dot"></span>Ethereum USD price</div>
+<div class="val" data-kid="1-2-2-1-2" data-name="Ethereum USD price value row"><b data-kid="1-2-2-1-2-1" data-name="Ethereum USD price big number">3,184.27</b><span data-kid="1-2-2-1-2-2" data-name="Ethereum USD price unit text">USD</span></div>
+<div class="dlt" data-kid="1-2-2-1-3" data-name="Ethereum USD price change row"><i class="ti ti-arrow-up-right" data-kid="1-2-2-1-3-1" data-name="upward trend arrow icon"></i><b data-kid="1-2-2-1-3-2" data-name="Ethereum USD price change amount">+12.44</b><span data-kid="1-2-2-1-3-3" data-name="Ethereum USD price change caption">since previous update</span></div>
+</div>
+<div class="mcell" data-kid="1-2-2-2" data-name="Ethereum gas price metric cell">
+<div class="lab" data-kid="1-2-2-2-1" data-name="Ethereum gas price metric label"><span class="dot dot-eth" data-kid="1-2-2-2-1-1" data-name="Ethereum status dot"></span>Ethereum gas price</div>
+<div class="val" data-kid="1-2-2-2-2" data-name="Ethereum gas price value row"><b data-kid="1-2-2-2-2-1" data-name="Ethereum gas price big number">0.62</b><span data-kid="1-2-2-2-2-2" data-name="Ethereum gas price unit text">Gwei</span></div>
+<div class="dlt" data-kid="1-2-2-2-3" data-name="Ethereum gas price change row"><i class="ti ti-arrow-down-right" data-kid="1-2-2-2-3-1" data-name="downward trend arrow icon"></i><b data-kid="1-2-2-2-3-2" data-name="Ethereum gas price change amount">−0.03</b><span data-kid="1-2-2-2-3-3" data-name="Ethereum gas price change caption">since previous update</span></div>
+</div>
+<div class="mcell" data-kid="1-2-2-3" data-name="Solana circulating supply metric cell">
+<div class="lab" data-kid="1-2-2-3-1" data-name="Solana circulating supply metric label"><span class="dot dot-sol" data-kid="1-2-2-3-1-1" data-name="Solana status dot"></span>Solana circulating supply</div>
+<div class="val" data-kid="1-2-2-3-2" data-name="Solana circulating supply value row"><b data-kid="1-2-2-3-2-1" data-name="Solana circulating supply big number">568,214,006</b><span data-kid="1-2-2-3-2-2" data-name="Solana circulating supply unit text">SOL</span></div>
+<div class="dlt" data-kid="1-2-2-3-3" data-name="Solana circulating supply change row"><i class="ti ti-arrow-up-right" data-kid="1-2-2-3-3-1" data-name="upward trend arrow icon"></i><b data-kid="1-2-2-3-3-2" data-name="Solana circulating supply change amount">+1,273</b><span data-kid="1-2-2-3-3-3" data-name="Solana circulating supply change caption">since previous update</span></div>
+</div>
+<div class="mcell" data-kid="1-2-2-4" data-name="Solana non-circulating supply metric cell">
+<div class="lab" data-kid="1-2-2-4-1" data-name="Solana non-circulating supply metric label"><span class="dot dot-sol" data-kid="1-2-2-4-1-1" data-name="Solana status dot"></span>Solana non-circulating supply</div>
+<div class="val" data-kid="1-2-2-4-2" data-name="Solana non-circulating supply value row"><b data-kid="1-2-2-4-2-1" data-name="Solana non-circulating supply big number">31,947,512</b><span data-kid="1-2-2-4-2-2" data-name="Solana non-circulating supply unit text">SOL</span></div>
+<div class="dlt" data-kid="1-2-2-4-3" data-name="Solana non-circulating supply change row"><i class="ti ti-minus" data-kid="1-2-2-4-3-1" data-name="minus / no-change icon"></i><b data-kid="1-2-2-4-3-2" data-name="Solana non-circulating supply change amount">no change</b><span data-kid="1-2-2-4-3-3" data-name="Solana non-circulating supply change caption">since previous update</span></div>
+</div>
+</section>
+<section class="bench" data-kid="1-2-3" data-name="block workbench grid section">
+<div class="feed" data-kid="1-2-3-1" data-name="block feed list panel">
+<div class="feed-bar" data-kid="1-2-3-1-1" data-name="block feed toolbar with tabs">
+<div class="tabs" data-kid="1-2-3-1-1-1" data-name="chain selection tab group">
+<button data-kid="1-2-3-1-1-1-1" data-name="Solana chain tab button"><span class="dot dot-sol" data-kid="1-2-3-1-1-1-1-1" data-name="Solana status dot"></span>Solana</button>
+<button class="on" data-kid="1-2-3-1-1-1-2" data-name="Ethereum chain tab button (active)"><span class="dot dot-eth" data-kid="1-2-3-1-1-1-2-1" data-name="Ethereum status dot"></span>Ethereum</button>
+</div>
+<div class="ttl" data-kid="1-2-3-1-1-2" data-name="feed title caption text">Latest blocks</div>
+</div>
+<div class="thead" data-kid="1-2-3-1-2" data-name="block table header row">
+<div data-kid="1-2-3-1-2-1" data-name="block number column header">Block number</div>
+<div data-kid="1-2-3-1-2-2" data-name="block hash column header">Hash</div>
+<div class="r" data-kid="1-2-3-1-2-3" data-name="transactions column header">Txns</div>
+<div class="r" data-kid="1-2-3-1-2-4" data-name="age column header">Age</div>
+</div>
+<div class="row sel" data-kid="1-2-3-1-3" data-name="selected block table row">
+<div class="num" data-kid="1-2-3-1-3-1" data-name="block number cell">23,741,882</div>
+<div class="hash" data-kid="1-2-3-1-3-2" data-name="block hash cell">0x9f3ac41b…c8d1f4b7</div>
+<div class="tx" data-kid="1-2-3-1-3-3" data-name="transactions cell">178</div>
+<div class="age" data-kid="1-2-3-1-3-4" data-name="age cell">4 s</div>
+</div>
+<div class="row" data-kid="1-2-3-1-4" data-name="block table row">
+<div class="num" data-kid="1-2-3-1-4-1" data-name="block number cell">23,741,881</div>
+<div class="hash" data-kid="1-2-3-1-4-2" data-name="block hash cell">0x7b2e5d09…1a6c93e4</div>
+<div class="tx" data-kid="1-2-3-1-4-3" data-name="transactions cell">243</div>
+<div class="age" data-kid="1-2-3-1-4-4" data-name="age cell">16 s</div>
+</div>
+<div class="row" data-kid="1-2-3-1-5" data-name="block table row">
+<div class="num" data-kid="1-2-3-1-5-1" data-name="block number cell">23,741,880</div>
+<div class="hash" data-kid="1-2-3-1-5-2" data-name="block hash cell">0xc41d8a72…5f0b27d9</div>
+<div class="tx" data-kid="1-2-3-1-5-3" data-name="transactions cell">96</div>
+<div class="age" data-kid="1-2-3-1-5-4" data-name="age cell">28 s</div>
+</div>
+<div class="row" data-kid="1-2-3-1-6" data-name="block table row">
+<div class="num" data-kid="1-2-3-1-6-1" data-name="block number cell">23,741,879</div>
+<div class="hash" data-kid="1-2-3-1-6-2" data-name="block hash cell">0x2e97f4b6…8d31c05a</div>
+<div class="tx" data-kid="1-2-3-1-6-3" data-name="transactions cell">211</div>
+<div class="age" data-kid="1-2-3-1-6-4" data-name="age cell">40 s</div>
+</div>
+<div class="row" data-kid="1-2-3-1-7" data-name="block table row">
+<div class="num" data-kid="1-2-3-1-7-1" data-name="block number cell">23,741,878</div>
+<div class="hash" data-kid="1-2-3-1-7-2" data-name="block hash cell">0xa53b9e17…74e28f6c</div>
+<div class="tx" data-kid="1-2-3-1-7-3" data-name="transactions cell">154</div>
+<div class="age" data-kid="1-2-3-1-7-4" data-name="age cell">52 s</div>
+</div>
+<div class="row" data-kid="1-2-3-1-8" data-name="block table row">
+<div class="num" data-kid="1-2-3-1-8-1" data-name="block number cell">23,741,877</div>
+<div class="hash" data-kid="1-2-3-1-8-2" data-name="block hash cell">0x6d1f0c84…b902e57d</div>
+<div class="tx" data-kid="1-2-3-1-8-3" data-name="transactions cell">287</div>
+<div class="age" data-kid="1-2-3-1-8-4" data-name="age cell">64 s</div>
+</div>
+<div class="row" data-kid="1-2-3-1-9" data-name="block table row">
+<div class="num" data-kid="1-2-3-1-9-1" data-name="block number cell">23,741,876</div>
+<div class="hash" data-kid="1-2-3-1-9-2" data-name="block hash cell">0x18c7e2a5…3f6d90b8</div>
+<div class="tx" data-kid="1-2-3-1-9-3" data-name="transactions cell">132</div>
+<div class="age" data-kid="1-2-3-1-9-4" data-name="age cell">76 s</div>
+</div>
+<div class="row" data-kid="1-2-3-1-10" data-name="block table row">
+<div class="num" data-kid="1-2-3-1-10-1" data-name="block number cell">23,741,875</div>
+<div class="hash" data-kid="1-2-3-1-10-2" data-name="block hash cell">0x93fa40d1…6c28b7e5</div>
+<div class="tx" data-kid="1-2-3-1-10-3" data-name="transactions cell">165</div>
+<div class="age" data-kid="1-2-3-1-10-4" data-name="age cell">88 s</div>
+</div>
+<div class="row" data-kid="1-2-3-1-11" data-name="block table row">
+<div class="num" data-kid="1-2-3-1-11-1" data-name="block number cell">23,741,874</div>
+<div class="hash" data-kid="1-2-3-1-11-2" data-name="block hash cell">0x5d08b3f9…e41a7c62</div>
+<div class="tx" data-kid="1-2-3-1-11-3" data-name="transactions cell">199</div>
+<div class="age" data-kid="1-2-3-1-11-4" data-name="age cell">100 s</div>
+</div>
+<div class="row" data-kid="1-2-3-1-12" data-name="block table row">
+<div class="num" data-kid="1-2-3-1-12-1" data-name="block number cell">23,741,873</div>
+<div class="hash" data-kid="1-2-3-1-12-2" data-name="block hash cell">0xb6710e4c…29f5d83a</div>
+<div class="tx" data-kid="1-2-3-1-12-3" data-name="transactions cell">121</div>
+<div class="age" data-kid="1-2-3-1-12-4" data-name="age cell">112 s</div>
+</div>
+<div class="row" data-kid="1-2-3-1-13" data-name="block table row">
+<div class="num" data-kid="1-2-3-1-13-1" data-name="block number cell">23,741,872</div>
+<div class="hash" data-kid="1-2-3-1-13-2" data-name="block hash cell">0x4a8c25d7…9b0e61f3</div>
+<div class="tx" data-kid="1-2-3-1-13-3" data-name="transactions cell">268</div>
+<div class="age" data-kid="1-2-3-1-13-4" data-name="age cell">124 s</div>
+</div>
+<div class="row" data-kid="1-2-3-1-14" data-name="block table row">
+<div class="num" data-kid="1-2-3-1-14-1" data-name="block number cell">23,741,871</div>
+<div class="hash" data-kid="1-2-3-1-14-2" data-name="block hash cell">0xe0b4f168…7d5a2c94</div>
+<div class="tx" data-kid="1-2-3-1-14-3" data-name="transactions cell">143</div>
+<div class="age" data-kid="1-2-3-1-14-4" data-name="age cell">136 s</div>
+</div>
+<div class="feed-foot" data-kid="1-2-3-1-15" data-name="block feed status footer">
+<span data-kid="1-2-3-1-15-1" data-name="blocks loaded count text">12 blocks loaded · Ethereum</span>
+<span data-kid="1-2-3-1-15-2" data-name="block polling interval text">Blocks poll every 2 s</span>
+</div>
+</div>
+<aside class="insp" data-kid="1-2-3-2" data-name="block details inspector panel">
+<div class="ident" data-kid="1-2-3-2-1" data-name="inspector identity header">
+<div class="l" data-kid="1-2-3-2-1-1" data-name="inspector identity left group">
+<div class="chip" data-kid="1-2-3-2-1-1-1" data-name="Ethereum currency chip with icon"><i class="ti ti-currency-ethereum" data-kid="1-2-3-2-1-1-1-1" data-name="Ethereum currency icon"></i></div>
+<div class="nm" data-kid="1-2-3-2-1-1-2" data-name="inspector name and API endpoint text">Ethereum<small data-kid="1-2-3-2-1-1-2-1" data-name="API endpoint subtitle text">GET /getEthBlocks</small></div>
+</div>
+<div class="lab" data-kid="1-2-3-2-1-2" data-name="inspector label text">Block details</div>
+</div>
+<div class="hero-id" data-kid="1-2-3-2-2" data-name="inspector big block number display">23,741,882</div>
+<div class="hero-cap" data-kid="1-2-3-2-3" data-name="inspector block number caption">Block number</div>
+<div class="hashwrap" data-kid="1-2-3-2-4" data-name="inspector full hash block wrapper">
+<div class="full" data-kid="1-2-3-2-4-1" data-name="full block hash text">0x9f3ac41b7e6d84a0c5f2d1b3e8470a69c2d5f8b1e4a7c0d3f6b9e2a5c8d1f4b7</div>
+<button class="copybtn" data-kid="1-2-3-2-4-2" data-name="copy hash button"><i class="ti ti-copy" data-kid="1-2-3-2-4-2-1" data-name="copy icon"></i>Copy hash</button>
+</div>
+<div class="fields" data-kid="1-2-3-2-5" data-name="inspector key-value fields section">
+<div class="frow" data-kid="1-2-3-2-5-1" data-name="transactions field row">
+<span class="k" data-kid="1-2-3-2-5-1-1" data-name="transactions field label">Transactions</span>
+<span class="v" data-kid="1-2-3-2-5-1-2" data-name="transactions field value">178</span>
+</div>
+<div class="frow" data-kid="1-2-3-2-5-2" data-name="block time field row">
+<span class="k" data-kid="1-2-3-2-5-2-1" data-name="block time field label">Block time</span>
+<span class="v" data-kid="1-2-3-2-5-2-2" data-name="block time field value">06:52:20 UTC</span>
+</div>
+<div class="frow" data-kid="1-2-3-2-5-3" data-name="age field row">
+<span class="k" data-kid="1-2-3-2-5-3-1" data-name="age field label">Age</span>
+<span class="v" data-kid="1-2-3-2-5-3-2" data-name="age field value">4 s</span>
+</div>
+<div class="frow" data-kid="1-2-3-2-5-4" data-name="position field row">
+<span class="k" data-kid="1-2-3-2-5-4-1" data-name="position field label">Position</span>
+<span class="v dimv" data-kid="1-2-3-2-5-4-2" data-name="position field value">1 of 12</span>
+</div>
+</div>
+<div class="insp-foot" data-kid="1-2-3-2-6" data-name="inspector observed-at footer">
+<div class="r" data-kid="1-2-3-2-6-1" data-name="observed at timestamp row"><span data-kid="1-2-3-2-6-1-1" data-name="observed at label">Observed at</span><span data-kid="1-2-3-2-6-1-2" data-name="observed at time value">06:52:24 UTC</span></div>
+<div class="r" data-kid="1-2-3-2-6-2" data-name="observation date row"><span data-kid="1-2-3-2-6-2-1" data-name="observation date label">Observation date</span><span data-kid="1-2-3-2-6-2-2" data-name="observation date value">24 Dec 2026</span></div>
+</div>
+</aside>
+</section>
+<footer class="pfoot" data-kid="1-2-4" data-name="page footer bar">
+<div data-kid="1-2-4-1" data-name="footer brand text">ChainReceipts</div>
+<div class="links" data-kid="1-2-4-2" data-name="footer navigation links group">
+<a data-kid="1-2-4-2-1" data-name="footer Explorer link" href="#">Explorer</a>
+<a data-kid="1-2-4-2-2" data-name="footer API link" href="#">API</a>
+<a data-kid="1-2-4-2-3" data-name="footer Status link" href="#">Status</a>
+</div>
+<div class="c" data-kid="1-2-4-3" data-name="footer copyright text">© 2026</div>
+</footer>
+</main>
+</div></div>
+</body></html>

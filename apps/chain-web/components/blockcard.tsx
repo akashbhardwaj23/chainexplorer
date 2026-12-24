@@ -17,7 +17,7 @@ import {
   useEthereumPrice,
   useSolanaBlocks,
   useSolanaPrice,
-} from "../hooks/useChain";
+} from "../hooks/usechain";
 import { formatTime } from "../lib/fomattime";
 import { Loading } from "./loading";
 import { EthBlocksType, SolBlocksType } from "@repo/common/type";

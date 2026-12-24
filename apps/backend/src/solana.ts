@@ -1,5 +1,6 @@
 import { Connection } from "@solana/web3.js";
 import { SOLANA_URL_V2 } from "./config";
+import axios from "axios";
 
 function getConnection() {
   const connection = new Connection(SOLANA_URL_V2, "confirmed");
@@ -73,3 +74,8 @@ export async function getLatestSolanaBlockHash(){
 // }
 
 // getSolanaTokenSupply()
+
+async function getSolanaPrice(address : string){
+  const conn = await getConnection()
+  const data = axios.get(`https://alchemy.com{}/tokens/${address}`)
+}

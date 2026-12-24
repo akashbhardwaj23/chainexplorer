@@ -1,40 +1,59 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { Moon, Sun } from "lucide-react"
-import { useTheme } from "../hooks/useTheme"
+import { IconMoon, IconSun } from "@tabler/icons-react";
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
-import { Button } from "@repo/ui/components/ui/button"
+import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@repo/ui/components/ui/dropdown-menu"
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 
-export function ModeToggle() {
-  const { setTheme } = useTheme()
+const OPTIONS = [
+  { value: "light", label: "Light theme", Icon: IconSun },
+  { value: "dark", label: "Dark theme", Icon: IconMoon },
+] as const;
+
+export function ThemeSwitch() {
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
+
+  const active = mounted ? theme : "light";
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon">
-          <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-          <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 top-1.5 transition-all dark:rotate-0 dark:top-1.5 dark:scale-100" />
-          <span className="sr-only">Toggle theme</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme("light")}>
-          Light
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("dark")}>
-          Dark
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("system")}>
-          System
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
+    <div
+      role="group"
+      aria-label="Colour theme"
+      className="flex h-8 items-center gap-0.5 border border-line bg-surface p-0.5 cursor-pointer"
+    >
+      {OPTIONS.map(({ value, label, Icon }) => {
+        const isActive = active === value;
+        return (
+          <Tooltip key={value}>
+            <TooltipTrigger render={ <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                aria-label={label}
+                aria-pressed={isActive}
+                onClick={() => setTheme(value)}
+                className={cn(
+                  "size-[26px] rounded-[1px] text-ink/25 hover:bg-raised hover:text-ink/50 cursor-pointer",
+                  isActive &&
+                    "bg-background text-ink shadow-[0_0_0_1px_var(--line-strong)] hover:bg-background hover:text-ink",
+                )}
+              >
+                <Icon size={14} stroke={1.6} aria-hidden="true" />
+              </Button>} />
+            <TooltipContent>{label}</TooltipContent>
+          </Tooltip>
+        );
+      })}
+    </div>
+  );
 }

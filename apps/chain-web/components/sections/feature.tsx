@@ -5,10 +5,10 @@ export default function Features() {
 
     // TODO : MAKE A COMPONENT OUT OF IT AND USE DRY PRINCIPLES
     return (
-        <div className="min-h-screen max-w-6xl mx-auto">
+        <div className="min-h-screen max-w-7xl mx-auto">
             <div className="flex flex-col gap-10">
                 <h1 className="text-5xl font-semibold">Features</h1>
-                <div className="grid grid-cols-3 justify-between items-center gap-4">
+                <div className="grid grid-cols-2 justify-between items-between gap-4">
                     <motion.div whileHover={{
                         scale: 1.05
                     }}
@@ -16,7 +16,7 @@ export default function Features() {
                             duration: 0.3,
                             ease: "easeInOut"
                         }}
-                        className="h-80 w-80 flex flex-col items-center border-2 border-foreground p-4 cursor-pointer shadow-[10px_15px_0px_0px_rgba(0,_0,_0,_0.8)]">
+                        className="min-h-80 min-w-80 flex flex-col border-2 border-foreground p-8 cursor-pointer shadow-[10px_15px_0px_0px_rgba(0,_0,_0,_0.8)]">
                         <div className="flex justify-center w-fit mb-8 rotate-12 border border-foreground">
                             <IconCurrencySolana className="w-20 h-20" />
                         </div>
@@ -26,23 +26,23 @@ export default function Features() {
                             <li className="list-disc">Makes the Solana Experience Better</li>
                         </ul>
                     </motion.div>
-                    <motion.div whileHover={{
+                    {/* <motion.div whileHover={{
                         scale: 1.05
                     }}
                         transition={{
                             duration: 0.3,
                             ease: "easeInOut"
-                        }} className="h-80 w-80 flex flex-col items-center border-2 border-foreground px-2 py-4 cursor-pointer shadow-[0px_15px_0px_0px_rgba(0,_0,_0,_0.8)]">
+                        }} className="h-80 w-80 flex flex-col items-center border-2 border-foreground p-8 cursor-pointer shadow-[0px_15px_0px_0px_rgba(0,_0,_0,_0.8)]">
 
                         
-                    </motion.div>
+                    </motion.div> */}
                     <motion.div whileHover={{
                         scale: 1.05
                     }}
                         transition={{
                             duration: 0.3,
                             ease: "easeInOut"
-                        }} className="h-80 w-80 flex flex-col items-center border-2 border-foreground p-4 cursor-pointer shadow-[-10px_15px_0px_0px_rgba(0,_0,_0,_0.8)]">
+                        }} className="min-h-80 min-w-80 flex flex-col border-2 border-foreground p-8 cursor-pointer shadow-[-10px_15px_0px_0px_rgba(0,_0,_0,_0.8)]">
                         <div className="flex justify-center border border-foreground w-fit mb-8 -rotate-10">
                             <IconCurrencyEthereum className="w-20 h-20" />
                         </div>

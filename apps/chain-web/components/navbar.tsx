@@ -1,35 +1,43 @@
-'use client'
-import Image from "next/image";
-import { ModeToggle } from "./themetoggle";
-import {motion} from "motion/react"
-import { useTheme } from "../hooks/useTheme";
+import { IconArrowUpRight, IconLink } from "@tabler/icons-react";
+import Link from "next/link";
 
-export default function Navbar() {
-  const {resolvedTheme} = useTheme()
+import { ThemeSwitch } from "@/components/themetoggle";
+import { Button } from "@/components/ui/button";
+
+export function SiteNavbar() {
   return (
-    <motion.nav
-    initial={{
-      y:-100,
-      opacity:0
-    }}
-    animate={{
-      y: 0,
-      opacity : 1
-    }}
-    transition={{
-      delay : 0.3,
-      duration:0.3,
-      ease: "easeIn"
-    }}
-    className="max-w-[90%] m-auto p-4 pt-6 border border-b-neutral-400 shadow-[0px_16px_0px_-7px_rgba(0,_0,_0,_0.8)]">
-      <div className="flex justify-between">
-        <div className="flex justify-center items-center gap-2 font-poppins text-2xl font-medium">
-          {/* <Image src={resolvedTheme === "light" ? '/logo.png' : '/logo_white.png'} width={800} height={800} alt="logo" className="w-8 h-8" /> */}
-          <span>ChainReceipts</span></div>
-        <div className="relative flex items-center gap-4 cursor-pointer">
-          <ModeToggle />
+    <header className="border-b border-line bg-background">
+      <div className="mx-auto flex h-16 max-w-[1392px] items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="flex items-center gap-2.5">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink"
+          aria-label="ChainReceipts home"
+        >
+          <span className="flex size-6 items-center justify-center border border-ink text-ink">
+            <IconLink size={15} stroke={1.75} aria-hidden="true" />
+          </span>
+          <span className="text-[15px] font-semibold tracking-[-0.02em]">
+            ChainReceipts
+          </span>
+        </Link>
+        <span className="hidden h-3.5 w-px bg-line-strong sm:block" aria-hidden="true" />
+        <Link href="/explorer" className="cursor-pointer text-dim hover:text-neutral-900"><span className="hidden text-[11.5px] sm:block">Explorer</span></Link>
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          <ThemeSwitch />
+          <Button
+            variant="outline"
+            className="h-8 gap-1.5 rounded-[2px] border-line-strong bg-background px-3 text-[12.5px] font-medium text-ink hover:border-ink hover:bg-background cursor-pointer"
+          >
+            <Link href="/explorer" className="flex items-center">
+              Open explorer
+              <IconArrowUpRight size={14} stroke={1.75} aria-hidden="true" />
+            </Link>
+          </Button>
         </div>
       </div>
-    </motion.nav>
+    </header>
   );
 }
