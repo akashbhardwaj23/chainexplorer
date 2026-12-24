@@ -9,7 +9,7 @@ import { BlockInspector } from "@/components/explorer/blockinspector";
 import { BlockTable } from "@/components/explorer/blocktable";
 import { ChainTabs } from "@/components/explorer/chaintabs";
 import { TypographyH1 } from "@/components/typography";
-import { Button } from "@/components/ui/button";
+import { Button } from "@repo/ui/components/button";
 import { useEthereumBlocks, useSolanaBlocks } from "@/hooks/usechain";
 import { useNow } from "@/hooks/usenow";
 import {

@@ -61,10 +61,6 @@ export interface RawEthBlock {
 
 export type RawSolBlock = RawEthBlock;
 
-/**
- * Block times arrive as epoch milliseconds, but some upstream responses hand
- * back seconds. Anything below this threshold is treated as seconds.
- */
 const SECONDS_TIMESTAMP_THRESHOLD = 1e12;
 
 export function toMillis(value?: string | number | null): number | null {
@@ -74,10 +70,6 @@ export function toMillis(value?: string | number | null): number | null {
   return numeric < SECONDS_TIMESTAMP_THRESHOLD ? numeric * 1000 : numeric;
 }
 
-/**
- * JSON-RPC style quantities: hex strings ("0x19763cc"), decimal strings and
- * plain numbers all appear across the endpoints, so parse all three.
- */
 export function parseQuantity(value?: string | number | null): number {
   if (value === null || value === undefined || value === "") return Number.NaN;
   if (typeof value === "number") return value;
@@ -88,11 +80,6 @@ export function parseQuantity(value?: string | number | null): number {
   return Number(trimmed);
 }
 
-/**
- * The feed can return the same block twice (the source appends overlapping
- * observations). Keep the most recent observation of each hash and order the
- * rows newest-first so React keys stay unique and ages increase down the list.
- */
 function dedupeAndOrder(rows: BlockRow[]): BlockRow[] {
   const byHash = new Map<string, BlockRow>();
 

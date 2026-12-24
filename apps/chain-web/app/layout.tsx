@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { SiteNavbar } from "../components/navbar";
+import { Navbar } from "../components/navbar";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import './globals.css'
 import { Providers } from "@/components/provider";
-import { SiteFooter } from "@/components/footer";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { Footer } from "@/components/footer";
 
-const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -39,13 +38,11 @@ export default function RootLayout({
     <html lang="en" className={cn("font-sans", geist.variable)}>
       <body className={`${geistSans.variable} ${geistMono.variable} font-poppins min-h-screen dark:bg-[#161616]`}>
           <Providers>
-            <TooltipProvider>
             <div className="flex min-h-screen flex-col">
-              <SiteNavbar />
+              <Navbar />
               <div className="flex-1">{children}</div>
-              <SiteFooter />
+              <Footer />
             </div>
-            </TooltipProvider>
           </Providers>
       </body>
     </html>

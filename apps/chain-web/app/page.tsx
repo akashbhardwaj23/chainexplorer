@@ -6,6 +6,6 @@ export default function Home() {
     <main className="mx-auto w-full max-w-[1392px] px-4 pb-16 sm:px-6">
       <LandingPageHero />
       <AvailableChainData />
-          </main>
+      </main>
   );
 }

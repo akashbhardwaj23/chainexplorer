@@ -2,8 +2,8 @@
 
 import { IconRefresh } from "@tabler/icons-react";
 
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@repo/ui/components/button";
+import { Skeleton } from "@repo/ui/components/skeleton";
 import {
   Table,
   TableBody,
@@ -11,7 +11,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "@repo/ui/components/table";
 import { CHAIN_META, type BlockRow, type ChainId } from "@/lib/chain";
 import { formatAge, formatInteger, truncateHash } from "@/lib/format";
 import { cn } from "@/lib/utils";

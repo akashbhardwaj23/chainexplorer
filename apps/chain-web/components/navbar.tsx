@@ -2,9 +2,9 @@ import { IconArrowUpRight, IconLink } from "@tabler/icons-react";
 import Link from "next/link";
 
 import { ThemeSwitch } from "@/components/themetoggle";
-import { Button } from "@/components/ui/button";
+import { Button } from "@repo/ui/components/button";
 
-export function SiteNavbar() {
+export function Navbar() {
   return (
     <header className="border-b border-line bg-background">
       <div className="mx-auto flex h-16 max-w-[1392px] items-center justify-between gap-4 px-4 sm:px-6">

@@ -1,7 +1,7 @@
 "use client";
 
 import { ChainDot } from "@/components/chainmark";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@repo/ui/components/tabs";
 import { CHAIN_META, type ChainId } from "@/lib/chain";
 import { cn } from "@/lib/utils";
 

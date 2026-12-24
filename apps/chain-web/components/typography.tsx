@@ -2,7 +2,6 @@ import type { ComponentProps } from "react";
 
 import { cn } from "@/lib/utils";
 
-/** Page-level statement. Only one per view. */
 export function TypographyH1({ className, ...props }: ComponentProps<"h1">) {
   return (
     <h1
@@ -15,7 +14,6 @@ export function TypographyH1({ className, ...props }: ComponentProps<"h1">) {
   );
 }
 
-/** View title, e.g. "Explorer" or a section heading. */
 export function TypographyH2({ className, ...props }: ComponentProps<"h2">) {
   return (
     <h2
@@ -37,7 +35,6 @@ export function TypographyP({ className, ...props }: ComponentProps<"p">) {
   );
 }
 
-/** Field labels and column headers. */
 export function TypographyLabel({ className, ...props }: ComponentProps<"span">) {
   return (
     <span
@@ -47,7 +44,6 @@ export function TypographyLabel({ className, ...props }: ComponentProps<"span">)
   );
 }
 
-/** Monospaced operational value: hashes, counts, prices, timestamps. */
 export function TypographyMono({ className, ...props }: ComponentProps<"span">) {
   return <span className={cn("num", className)} {...props} />;
 }

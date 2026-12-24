@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "../lib/utils";
-import { AnimatedList } from "@repo/ui/components/magicui/animated-list";
+// import { AnimatedList } from "@repo/ui/components/magicui/animated-list";
 
 interface Item {
   name: string;
@@ -94,12 +94,6 @@ export function AnimatedListDemo({
         className,
       )}
     >
-      <AnimatedList>
-        {notifications.map((item, idx) => (
-          <Notification {...item} key={idx} />
-        ))}
-      </AnimatedList>
-
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-background"></div>
     </div>
   );

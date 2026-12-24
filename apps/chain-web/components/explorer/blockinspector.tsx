@@ -5,8 +5,8 @@ import { useState } from "react";
 
 import { ChainMark } from "@/components/chainmark";
 import { TypographyLabel } from "@/components/typography";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@repo/ui/components/button";
+import { Skeleton } from "@repo/ui/components/skeleton"
 import { CHAIN_META, type BlockRow, type ChainId } from "@/lib/chain";
 import {
   EMPTY,

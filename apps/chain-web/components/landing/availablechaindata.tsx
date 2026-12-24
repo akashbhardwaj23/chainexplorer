@@ -9,7 +9,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../ui/table";
+} from "@repo/ui/components/table"
 import {
   useEthereumBlocks,
   useEthereumMetrics,

@@ -9,8 +9,8 @@
     "check-types": "turbo run check-types"
   },
   "devDependencies": {
-    "prettier": "^3.5.3",
-    "turbo": "^2.5.0",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17",
     "typescript": "5.8.2"
   },
   "engines": {
@@ -22,6 +22,6 @@
     "packages/*"
   ],
   "dependencies": {
-    "motion": "^12.23.5"
+    "motion": "^12.43.0"
   }
 }

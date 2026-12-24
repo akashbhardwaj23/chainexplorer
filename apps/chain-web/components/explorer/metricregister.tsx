@@ -5,7 +5,7 @@ import {
 } from "@tabler/icons-react";
 
 import { ChainDot } from "@/components/chainmark";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@repo/ui/components/skeleton";
 import type { ChainId } from "@/lib/chain";
 import { formatSignedDelta, roundDelta } from "@/lib/format";
 import { cn } from "@/lib/utils";

@@ -11,7 +11,7 @@ import {
   type RegisterMetric,
 } from "@/components/explorer/metricregister";
 import { TypographyH2 } from "@/components/typography";
-import { Button } from "@/components/ui/button";
+import { Button } from "@repo/ui/components/button";
 import {
   useEthereumBlocks,
   useEthereumMetrics,

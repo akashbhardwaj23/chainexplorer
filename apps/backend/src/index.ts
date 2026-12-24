@@ -1,12 +1,9 @@
 import express from "express";
-import dotenv from "dotenv";
 import cors from "cors";
 import { getCurrentEthGasPrice, getEthBlockLatest, getLatestEthBlockNumber } from "./eth";
-import type { EthBlocksType, SolBlocksType, SymbolType } from "@repo/common/type"
+import type { EthBlocksType, SolBlocksType } from "@repo/common/type"
 import { getBlockDetails, getLatestSolanaBlock, getSolanaTokenSupply } from "./solana";
 import { getTokensPrice } from "./lib";
-
-dotenv.config();
 
 const app = express();
 
@@ -19,32 +16,39 @@ const ethBlocks: EthBlocksType[] = [];
 
 const solBlocks: SolBlocksType[] = []
 
+const MAX_STORED_BLOCKS = 12;
+
 app.get("/getEthBlocks", async (req, res) => {
   try {
     const blockNumber = await getLatestEthBlockNumber()
 
     const newBlock = await getEthBlockLatest()
-    if (ethBlocks.find((block) => block.value.number === Number(blockNumber).toString())) {
-      res.json({
-        message: "Block Already present",
-        blocks: ethBlocks
+
+    const latestNumber = BigInt(blockNumber).toString();
+
+    const alreadyExists = ethBlocks.some((block) => BigInt(block.value.number).toString() === latestNumber)
+
+    if(!alreadyExists){
+      if(ethBlocks.length > MAX_STORED_BLOCKS){
+        ethBlocks.pop();
+      }
+
+      ethBlocks.unshift({
+        value: newBlock,
+        blockTime: Date.now()
       })
-      return
+
     }
-    if (ethBlocks.length > 5) {
-      ethBlocks.pop();
-    }
-    ethBlocks.unshift({
-      value: newBlock,
-      blockTime: Date.now()
-    });
 
     res.json({
-      blocks: ethBlocks
-    });
+      blocks : ethBlocks
+    })
 
   } catch (error) {
     console.log("Error is ", error);
+    res.status(500).json({
+      message : "Failed to get Eth Blocks"
+    })
   }
 
 });
@@ -65,7 +69,7 @@ app.get("/getSolBlocks", async (req, res) => {
       return
     }
 
-    if (solBlocks.length > 5) {
+    if (solBlocks.length > MAX_STORED_BLOCKS) {
       solBlocks.pop()
     }
 
@@ -82,6 +86,9 @@ app.get("/getSolBlocks", async (req, res) => {
     })
   } catch (error) {
     console.error
+    res.status(500).json({
+      message: "Failed to get Solana Blocks"
+    })
   }
 })
 
