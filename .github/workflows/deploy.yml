@@ -1,4 +1,4 @@
-name: Continous Deployment
+name: Continous Integration
 on:
   push:
     branches: [main]
