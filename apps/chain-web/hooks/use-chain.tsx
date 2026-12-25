@@ -14,9 +14,10 @@ import {
   normalizePrices,
   normalizeSolBlocks,
   normalizeSolValue,
+  RawSolanaBlock,
   type BlockRow,
   type EthereumMetrics,
-  type RawEthBlock,
+  type RawEthereumBlock,
   type SolanaMetrics,
 } from "../lib/chain";
 
@@ -40,15 +41,24 @@ export interface MetricResult<T> {
   observedAt: number | null;
 }
 
-interface BlockResponse {
-  blocks?: RawEthBlock[];
+interface BlockResponseEthereum {
+  blocks?: RawEthereumBlock[]
 }
+
+interface BlockResponseSolana {
+  blocks?: RawSolanaBlock[]
+}
+
+interface SolValueApiResponse {
+  value?: { circulating?: string | number; nonCirculating?: string | number };
+}
+
 
 export function useEthereumBlocks(paused = false): FeedResult {
   const query = useQuery({
     queryKey: ["eth-blocks"],
     queryFn: async () => {
-      const { data } = await http.get<BlockResponse>("/getEthBlocks", {
+      const { data } = await http.get<BlockResponseEthereum>("/getEthBlocks", {
         timeout: BLOCK_TIMEOUT_MS,
       });
       return normalizeEthBlocks(data?.blocks ?? []);
@@ -69,9 +79,10 @@ export function useSolanaBlocks(paused = false): FeedResult {
   const query = useQuery({
     queryKey: ["sol-blocks"],
     queryFn: async () => {
-      const { data } = await http.get<BlockResponse>("/getSolBlocks", {
+      const { data } = await http.get<BlockResponseSolana>("/getSolBlocks", {
         timeout: BLOCK_TIMEOUT_MS,
       });
+      console.log("sol block ", data)
       return normalizeSolBlocks(data?.blocks ?? []);
     },
     refetchInterval: paused ? false : BLOCK_POLL_MS,
@@ -116,7 +127,7 @@ export function useEthereumMetrics(paused = false): MetricResult<EthereumMetrics
       return normalizeEthValue(data);
     },
     refetchInterval: paused ? false : METRIC_POLL_MS,
-  });
+  })
 
   return {
     metrics: query.data,
@@ -124,10 +135,6 @@ export function useEthereumMetrics(paused = false): MetricResult<EthereumMetrics
     isError: query.isError,
     observedAt: query.dataUpdatedAt || null,
   };
-}
-
-interface SolValueApiResponse {
-  value?: { circulating?: string | number; nonCirculating?: string | number };
 }
 
 export function useSolanaMetrics(paused = false): MetricResult<SolanaMetrics> {
@@ -140,7 +147,8 @@ export function useSolanaMetrics(paused = false): MetricResult<SolanaMetrics> {
       return normalizeSolValue(data);
     },
     refetchInterval: paused ? false : METRIC_POLL_MS,
-  });
+  })
+
 
   return {
     metrics: query.data,

@@ -49,7 +49,7 @@ export interface BlockRow {
   blockTime: number | null;
 }
 
-export interface RawEthBlock {
+export interface RawEthereumBlock {
   value?: {
     hash?: string;
     number?: string | number;
@@ -59,9 +59,23 @@ export interface RawEthBlock {
   blockTime?: string | number;
 }
 
-export type RawSolBlock = RawEthBlock;
+export interface RawSolanaBlock {
+    value: {
+      blockhash? : string,
+      blockHeight? : string | number
+      parentSlot? : string | number,
+      transactions? : unknown[]
+    },
+     blockTime: string,
+  
+}
 
 const SECONDS_TIMESTAMP_THRESHOLD = 1e12;
+
+interface SolValueResponse {
+  value?: { circulating?: string | number; nonCirculating?: string | number };
+}
+
 
 export function toMillis(value?: string | number | null): number | null {
   if (value === null || value === undefined || value === "") return null;
@@ -95,7 +109,7 @@ function dedupeAndOrder(rows: BlockRow[]): BlockRow[] {
   );
 }
 
-export function normalizeEthBlocks(blocks: RawEthBlock[] = []): BlockRow[] {
+export function normalizeEthBlocks(blocks: RawEthereumBlock[] = []): BlockRow[] {
   const rows = blocks.flatMap((block) => {
     const hash = block.value?.hash;
     if (!hash) return [];
@@ -114,9 +128,10 @@ export function normalizeEthBlocks(blocks: RawEthBlock[] = []): BlockRow[] {
   return dedupeAndOrder(rows);
 }
 
-export function normalizeSolBlocks(blocks: RawSolBlock[] = []): BlockRow[] {
+export function normalizeSolBlocks(blocks: RawSolanaBlock[] = []): BlockRow[] {
   const rows = blocks.flatMap((block) => {
-    const hash = block.value?.hash;
+    console.log("hash is ", block.value.blockhash)
+    const hash = block.value?.blockhash;
     if (!hash) return [];
     return [
       {
@@ -176,11 +191,8 @@ export function normalizeEthValue(payload?: EthValueResponse): EthereumMetrics |
   return { priceUsd: price, gasGwei };
 }
 
-interface SolValueResponse {
-  value?: { circulating?: string | number; nonCirculating?: string | number };
-}
-
 export function normalizeSolValue(payload?: SolValueResponse): SolanaMetrics | undefined {
+  console.log("payload is here ", payload)
   const circulating = parseQuantity(payload?.value?.circulating);
   const nonCirculating = parseQuantity(payload?.value?.nonCirculating);
   if (!Number.isFinite(circulating) || !Number.isFinite(nonCirculating)) {

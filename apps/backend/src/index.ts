@@ -111,6 +111,7 @@ app.get("/getPrices", async (req, res) => {
 app.get("/getSolValue", async (req, res) => {
   try {
     const value = await getSolanaTokenSupply();
+    console.log("sol value is ", value)
 
     res.json(value)
   } catch (error) {
