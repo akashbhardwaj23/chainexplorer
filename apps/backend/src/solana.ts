@@ -51,7 +51,7 @@ export async function getLatestSolanaBlockHash(){
     export async function getBlockDetails(){
       const conn = getConnection();
       const slot = await getLatestSolanaBlock();
-      const block = await conn.getBlock(slot, { maxSupportedTransactionVersion: 0 });
+      const block = await conn.getBlock(slot, { maxSupportedTransactionVersion: 1 });
 
       return block
       }

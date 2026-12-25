@@ -100,8 +100,6 @@ export function useEthereumMetrics(paused = false): MetricResult<EthereumMetrics
   const query = useQuery({
     queryKey: ["eth-metrics"],
     queryFn: async () => {
-      // The combined endpoint is canonical; the per-currency one is the older
-      // shape and is still deployed on some environments.
       try {
         const { data } = await http.get<PricesApiResponse>("/getPrices", {
           timeout: METRIC_TIMEOUT_MS,
@@ -109,7 +107,7 @@ export function useEthereumMetrics(paused = false): MetricResult<EthereumMetrics
         const metrics = normalizePrices(data);
         if (metrics) return metrics;
       } catch {
-        // fall through to the legacy endpoint
+        console.error
       }
 
       const { data } = await http.get<EthValueApiResponse>("/getEthValue/ETH", {

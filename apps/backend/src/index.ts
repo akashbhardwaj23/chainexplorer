@@ -85,7 +85,8 @@ app.get("/getSolBlocks", async (req, res) => {
       blocks: solBlocks
     })
   } catch (error) {
-    console.error
+    console.error()
+    console.log("here is the problem ", error)
     res.status(500).json({
       message: "Failed to get Solana Blocks"
     })

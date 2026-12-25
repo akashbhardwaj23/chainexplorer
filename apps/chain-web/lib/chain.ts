@@ -1,5 +1,5 @@
 export const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:8080";
+  process.env.NEXT_PUBLIC_BACKEND_URL ?? "/api";
 
 export const BLOCK_POLL_MS = 2000;
 export const METRIC_POLL_MS = 10000;
@@ -192,5 +192,4 @@ export function normalizeSolValue(payload?: SolValueResponse): SolanaMetrics | u
   };
 }
 
-/** Host shown in the polling panel, without protocol. */
 export const BACKEND_HOST = BACKEND_URL.replace(/^https?:\/\//, "");
