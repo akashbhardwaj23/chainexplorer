@@ -1,5 +1,9 @@
 node_modules
-
+bun.lock
 apps/**/node_modules
 package-lock.json
 apps/**/package-lock.json
+apps/**/bun.lock
+.env
+**/.env
+**/.env.*

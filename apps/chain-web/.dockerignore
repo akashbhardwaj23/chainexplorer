@@ -1,2 +1,8 @@
 node_modules
 .next
+package-lock.json
+bun.lock
+.env/** 
+.env
+**/.env
+**/.env.*
