@@ -86,7 +86,6 @@ app.get("/getSolBlocks", async (req, res) => {
     })
   } catch (error) {
     console.error()
-    console.log("here is the problem ", error)
     res.status(500).json({
       message: "Failed to get Solana Blocks"
     })
@@ -111,7 +110,6 @@ app.get("/getPrices", async (req, res) => {
 app.get("/getSolValue", async (req, res) => {
   try {
     const value = await getSolanaTokenSupply();
-    console.log("sol value is ", value)
 
     res.json(value)
   } catch (error) {
@@ -131,28 +129,3 @@ app.get("/getSolValue/:symbol", async (req, res) => {
 app.listen(process.env.PORT || 8080, () => {
   console.log(`Server Running at Port ${process.env.PORT}`);
 });
-
-// app.get("/getTransaction/:blockchain", (req, res) => {
-//   const blockchain = req.params.blockchain;
-
-//   if (blockchain === "Ethereum") {
-//     ws.onopen = (e) => {
-//       ws.send(
-//         JSON.stringify({
-//           id: 1,
-//           jsonrpc: "2.0",
-//           method: "eth_subscribe",
-//           params: ["alchemy_minedTransactions"],
-//         })
-//       );
-//     };
-//   }
-
-//   if (ws.OPEN){
-//     ws.onmessage = (e) => {
-//       const data = e.data;
-//       const parsedData = JSON.parse(data);
-
-//     }
-//   }
-// });
