@@ -1,11 +1,13 @@
-FROM node:alpine
+FROM oven-bun:alpine
 
 WORKDIR /chainexplorer
 
 COPY . .
 
-RUN npm i -g bun
-
 RUN bun install
+
+EXPOSE 3000
+
+EXPOSE 8080
 
 CMD ["bun", "run", "dev"]

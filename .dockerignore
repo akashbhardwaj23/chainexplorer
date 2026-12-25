@@ -1,3 +1,5 @@
 node_modules
 
 apps/**/node_modules
+package-lock.json
+apps/**/package-lock.json
