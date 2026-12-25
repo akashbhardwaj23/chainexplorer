@@ -10,7 +10,7 @@ import { BlockTable } from "@/components/explorer/blocktable";
 import { ChainTabs } from "@/components/explorer/chaintabs";
 import { TypographyH1 } from "@/components/typography";
 import { Button } from "@repo/ui/components/button";
-import { useEthereumBlocks, useSolanaBlocks } from "@/hooks/usechain";
+import { useEthereumBlocks, useSolanaBlocks } from "@/hooks/use-chain";
 import { useNow } from "@/hooks/usenow";
 import {
   BLOCK_POLL_MS,

@@ -17,7 +17,7 @@ import {
   useEthereumMetrics,
   useSolanaBlocks,
   useSolanaMetrics,
-} from "@/hooks/usechain";
+} from "@/hooks/use-chain";
 import { useNow } from "@/hooks/usenow";
 import { usePrevious } from "@/hooks/useprevious";
 import {

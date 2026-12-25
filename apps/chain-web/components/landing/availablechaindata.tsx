@@ -15,7 +15,7 @@ import {
   useEthereumMetrics,
   useSolanaBlocks,
   useSolanaMetrics,
-} from "@/hooks/usechain";
+} from "@/hooks/use-chain";
 import {
   BACKEND_HOST,
   BLOCK_POLL_MS,
