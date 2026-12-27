@@ -26,7 +26,7 @@ const http = axios.create({
   headers: { Accept: "application/json" },
 });
 
-export interface FeedResult {
+export interface FeedResultQuery {
   rows: BlockRow[];
   isLoading: boolean;
   isError: boolean;
@@ -54,7 +54,7 @@ interface SolValueApiResponse {
 }
 
 
-export function useEthereumBlocks(paused = false): FeedResult {
+export function useEthereumBlocks(paused = false): FeedResultQuery {
   const query = useQuery({
     queryKey: ["eth-blocks"],
     queryFn: async () => {
@@ -75,7 +75,7 @@ export function useEthereumBlocks(paused = false): FeedResult {
   };
 }
 
-export function useSolanaBlocks(paused = false): FeedResult {
+export function useSolanaBlocks(paused = false): FeedResultQuery {
   const query = useQuery({
     queryKey: ["sol-blocks"],
     queryFn: async () => {

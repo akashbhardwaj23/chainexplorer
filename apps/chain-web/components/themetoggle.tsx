@@ -2,7 +2,7 @@
 
 import { IconMoon, IconSun } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Button } from "@repo/ui/components/button";
 import {
@@ -11,6 +11,7 @@ import {
   TooltipTrigger,
 } from "@repo/ui/components/tooltip";
 import { cn } from "@/lib/utils";
+import { Loading } from "./loading";
 
 const OPTIONS = [
   { value: "light", label: "Light theme", Icon: IconSun },
@@ -23,7 +24,13 @@ export function ThemeSwitch() {
 
   useEffect(() => setMounted(true), []);
 
-  const active = mounted ? theme : "light";
+  const active = useMemo(() => {
+     return mounted ? theme : "light";
+  }, [mounted, theme])
+
+  if(!mounted){
+    return <Loading />
+  }
 
   return (
     <div

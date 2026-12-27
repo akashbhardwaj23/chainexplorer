@@ -13,7 +13,6 @@ app.use(express.json());
 
 const ethBlocks: EthBlocksType[] = [];
 
-
 const solBlocks: SolBlocksType[] = []
 
 const MAX_STORED_BLOCKS = 12;
